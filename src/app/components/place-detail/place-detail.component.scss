@@ -1,0 +1,310 @@
+.place-detail-container {
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  position: relative;
+}
+
+.detail-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.back-btn, .close-btn {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.back-btn:hover, .close-btn:hover {
+  background: #f8f9fa;
+  border-color: #007bff;
+}
+
+.close-btn {
+  background: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.close-btn:hover {
+  background: #c82333;
+}
+
+.detail-content {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.place-info {
+  margin-bottom: 32px;
+}
+
+.place-info h1 {
+  color: #333;
+  margin: 0 0 16px 0;
+  font-size: 2.5em;
+  font-weight: 300;
+}
+
+.metadata {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.metadata p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.label {
+  font-weight: 600;
+  color: #495057;
+  margin-right: 8px;
+}
+
+.value {
+  color: #333;
+}
+
+.work-info {
+  margin-bottom: 32px;
+}
+
+.work-info h2 {
+  color: #333;
+  margin: 0 0 16px 0;
+  font-size: 1.8em;
+  font-weight: 400;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 8px;
+}
+
+.work-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.work-card h3 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 1.4em;
+  font-weight: 500;
+}
+
+.author {
+  color: #666;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.year {
+  color: #888;
+  font-size: 0.9em;
+  margin: 8px 0;
+}
+
+.gutenberg-link {
+  display: inline-block;
+  color: #007bff;
+  text-decoration: none;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.gutenberg-link:hover {
+  background: #007bff;
+  color: white;
+}
+
+.quotes-section h2 {
+  color: #333;
+  margin: 0 0 20px 0;
+  font-size: 1.8em;
+  font-weight: 400;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+}
+
+.quotes-list {
+  display: grid;
+  gap: 16px;
+}
+
+.quote-item {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.quote-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0,123,255,0.15);
+}
+
+.quote-item.selected {
+  border-color: #007bff;
+  background: #f8f9ff;
+}
+
+.quote-text {
+  color: #333;
+  line-height: 1.6;
+  margin: 0 0 12px 0;
+  font-size: 0.95em;
+}
+
+.quote-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85em;
+  color: #666;
+}
+
+.page {
+  font-weight: 600;
+}
+
+.coords {
+  font-family: monospace;
+  background: #f1f3f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.no-quotes {
+  text-align: center;
+  color: #888;
+  font-style: italic;
+  padding: 40px;
+}
+
+.quote-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.quote-modal-content {
+  background: white;
+  border-radius: 8px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  margin: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.quote-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+  background: #f8f9fa;
+}
+
+.quote-modal-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.2em;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666;
+  padding: 4px;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+.quote-modal-body {
+  padding: 20px;
+}
+
+.full-quote {
+  color: #333;
+  line-height: 1.8;
+  margin: 0 0 20px 0;
+  font-size: 1.1em;
+  white-space: pre-line;
+}
+
+.quote-details {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 6px;
+  border-left: 4px solid #28a745;
+}
+
+.quote-details p {
+  margin: 8px 0;
+  color: #495057;
+}
+
+.no-place {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #888;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .detail-content {
+    padding: 16px;
+  }
+  
+  .place-info h1 {
+    font-size: 2em;
+  }
+  
+  .quote-modal-content {
+    margin: 10px;
+    max-height: 90vh;
+  }
+  
+  .quote-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}

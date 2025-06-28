@@ -1,0 +1,86 @@
+<div class="place-detail-container" *ngIf="place">
+  <div class="detail-header">
+    <button class="back-btn" (click)="onBackToMap()">← Back to Map</button>
+    <button class="close-btn" (click)="onClose()">✕</button>
+  </div>
+
+  <div class="detail-content">
+    <div class="place-info">
+      <h1>{{ place.location_name }}</h1>
+      <div class="metadata">
+        <p class="location-type">
+          <span class="label">Type:</span> 
+          <span class="value">{{ place.location_type | titlecase }}</span>
+        </p>
+        <p class="location-address" *ngIf="getLocationDisplay()">
+          <span class="label">Location:</span> 
+          <span class="value">{{ getLocationDisplay() }}</span>
+        </p>
+        <p class="coordinates" *ngIf="place.primary_coordinates">
+          <span class="label">Coordinates:</span> 
+          <span class="value">{{ place.primary_coordinates.lat }}, {{ place.primary_coordinates.lng }}</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="work-info" *ngIf="place.work_info">
+      <h2>Literary Work</h2>
+      <div class="work-card">
+        <h3>{{ place.work_info.title }}</h3>
+        <p class="author">by {{ place.work_info.author }}</p>
+        <p class="year">Published: {{ place.work_info.year_published }}</p>
+        <a [href]="place.work_info.gutenberg_url" target="_blank" class="gutenberg-link">
+          View on Project Gutenberg →
+        </a>
+      </div>
+    </div>
+
+    <div class="quotes-section">
+      <h2>Literary Quotes ({{ place.quotes.length }})</h2>
+      
+      <div class="quotes-list" *ngIf="place.quotes.length > 0">
+        <div 
+          class="quote-item" 
+          *ngFor="let quote of place.quotes; let i = index"
+          [class.selected]="selectedQuote === quote"
+          (click)="selectQuote(quote)"
+        >
+          <div class="quote-preview">
+            <p class="quote-text">{{ truncateText(quote.text) }}</p>
+            <div class="quote-meta">
+              <span class="page">Page {{ quote.quote_page_number }}</span>
+              <span class="coords" *ngIf="quote.inferred_latitude && quote.inferred_longitude">
+                {{ quote.inferred_latitude | number:'1.4-4' }}, {{ quote.inferred_longitude | number:'1.4-4' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-quotes" *ngIf="place.quotes.length === 0">
+        <p>No quotes available for this location.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Detail Modal -->
+  <div class="quote-modal" *ngIf="selectedQuote" (click)="clearSelectedQuote()">
+    <div class="quote-modal-content" (click)="$event.stopPropagation()">
+      <div class="quote-modal-header">
+        <h3>Quote from {{ place.work_info?.title }}</h3>
+        <button class="modal-close" (click)="clearSelectedQuote()">✕</button>
+      </div>
+      <div class="quote-modal-body">
+        <p class="full-quote">{{ selectedQuote.text }}</p>
+        <div class="quote-details">
+          <p><strong>Page:</strong> {{ selectedQuote.quote_page_number }}</p>
+          <p><strong>Coordinates:</strong> {{ selectedQuote.inferred_latitude | number:'1.6-6' }}, {{ selectedQuote.inferred_longitude | number:'1.6-6' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="no-place" *ngIf="!place">
+  <p>No place selected. Please select a location from the map.</p>
+</div>
