@@ -1,0 +1,19 @@
+<div class="map-container">
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading literary places...</p>
+  </div>
+  
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+    <button (click)="loadPlaces()" class="retry-btn">Retry</button>
+  </div>
+  
+  <div id="map" class="map"></div>
+  
+  <div class="map-info">
+    <p *ngIf="!loading && !error">
+      Showing {{ places.length }} literary locations
+    </p>
+  </div>
+</div>
