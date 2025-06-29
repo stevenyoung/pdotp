@@ -1,1 +1,48 @@
-<!-- This file is not needed as the template is inline in app.component.ts -->
+<div class="app-container">
+  <!-- App Header -->
+  <header class="app-header" [class.hidden]="currentView === 'map'">
+    <div class="header-content">
+      <h1 class="app-title" (click)="showMap()">
+        📚 Literary Places {{title}}
+      </h1>
+      <nav class="main-nav">
+        <button
+          [class.active]="currentView === 'map'"
+          (click)="showMap()"
+          class="nav-btn">Map</button>
+        <a href="#" class="contribute-link">Contribute</a>
+        <a href="#" class="about-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <app-literary-map
+      *ngIf="currentView === 'map'"
+      (placeSelected)="showPlaceDetail($event)">
+    </app-literary-map>
+
+    <app-place-detail
+      *ngIf="currentView === 'detail'"
+      [place]="selectedPlace"
+      (close)="showMap()"
+      (backToMap)="showMap()">
+    </app-place-detail>
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer" *ngIf="showFooter">
+    <div class="footer-content">
+      <p>
+        Exploring real-world locations from classic literature.
+        Data sourced from <a href="https://www.gutenberg.org" target="_blank">Project Gutenberg</a>.
+      </p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="https://github.com/yourusername/literary-places" target="_blank" class="footer-link">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</div>
