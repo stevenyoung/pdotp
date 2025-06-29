@@ -24,6 +24,5 @@ import { LiteraryPlacesService } from './services/literary-places.service';
     provideHttpClient(withInterceptorsFromDi()),
     LiteraryPlacesService
   ],
-  bootstrap: [AppComponent]
 })
 export class AppModule { }
