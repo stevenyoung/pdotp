@@ -1,7 +1,19 @@
-<div class="place-detail-container" *ngIf="place">
+<div class="loading" *ngIf="loading">
+  <p>Loading place details...</p>
+</div>
+
+<div class="error" *ngIf="error">
+  <p>{{ error }}</p>
+  <button class="btn btn-primary" (click)="onBackToMap()">Back to Map</button>
+</div>
+
+<div class="place-detail-container" *ngIf="place && !loading && !error">
   <div class="detail-header">
     <button class="back-btn" (click)="onBackToMap()">← Back to Map</button>
-    <button class="close-btn" (click)="onClose()">✕</button>
+    <div class="header-actions">
+      <button class="edit-btn" (click)="onEditPlace()">Edit Place</button>
+      <button class="close-btn" (click)="onClose()">✕</button>
+    </div>
   </div>
 
   <div class="detail-content">
@@ -81,6 +93,3 @@
   </div>
 </div>
 
-<div class="no-place" *ngIf="!place">
-  <p>No place selected. Please select a location from the map.</p>
-</div>
