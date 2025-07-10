@@ -79,6 +79,56 @@ export class LiteraryPlacesService {
     return places;
   }
 
+  createPlace(place: LiteraryPlace): Observable<LiteraryPlace> {
+    // In a real application, this would make an HTTP POST request to the backend
+    // For now, we'll simulate success and return the place with a generated ID
+    const newPlace = {
+      ...place,
+      db_key: this.generatePlaceId(
+        place.work_info?.title || 'unknown',
+        place.location_name,
+        Date.now()
+      )
+    };
+    
+    console.log('Creating place:', newPlace);
+    return new Observable(observer => {
+      setTimeout(() => {
+        observer.next(newPlace);
+        observer.complete();
+      }, 1000);
+    });
+  }
+
+  updatePlace(id: string, place: LiteraryPlace): Observable<LiteraryPlace> {
+    // In a real application, this would make an HTTP PUT request to the backend
+    // For now, we'll simulate success and return the updated place
+    const updatedPlace = {
+      ...place,
+      db_key: id
+    };
+    
+    console.log('Updating place:', updatedPlace);
+    return new Observable(observer => {
+      setTimeout(() => {
+        observer.next(updatedPlace);
+        observer.complete();
+      }, 1000);
+    });
+  }
+
+  deletePlace(id: string): Observable<void> {
+    // In a real application, this would make an HTTP DELETE request to the backend
+    // For now, we'll simulate success
+    console.log('Deleting place:', id);
+    return new Observable(observer => {
+      setTimeout(() => {
+        observer.next();
+        observer.complete();
+      }, 1000);
+    });
+  }
+
   private generatePlaceId(workTitle: string, locationName: string, index: number): string {
     // Create URL-safe ID
     const workSlug = workTitle.toLowerCase()
