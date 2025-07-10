@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 import * as L from 'leaflet';
 import { LiteraryPlacesService } from '../../services/literary-places.service';
 import { LiteraryPlace } from '../../models/literary-place';
@@ -13,8 +14,6 @@ import { Subscription } from 'rxjs';
   styleUrl: './literary-map.component.scss'
 })
 export class LiteraryMapComponent implements OnInit, AfterViewInit, OnDestroy {
-  @Output() placeSelected = new EventEmitter<LiteraryPlace>();
-  
   private map!: L.Map;
   private markers: L.Marker[] = [];
   private subscription = new Subscription();
@@ -23,7 +22,10 @@ export class LiteraryMapComponent implements OnInit, AfterViewInit, OnDestroy {
   loading = true;
   error: string | null = null;
 
-  constructor(private literaryPlacesService: LiteraryPlacesService) {}
+  constructor(
+    private literaryPlacesService: LiteraryPlacesService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.loadPlaces();
@@ -65,15 +67,40 @@ export class LiteraryMapComponent implements OnInit, AfterViewInit, OnDestroy {
   private initializeMap(): void {
     this.map = L.map('map', {
       center: [51.505, -0.09],
-      zoom: 2
+      zoom: 10
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '© OpenStreetMap contributors'
     }).addTo(this.map);
 
+    this.getUserLocation();
+
     if (this.places.length > 0) {
       this.addMarkersToMap();
+    }
+  }
+
+  private getUserLocation(): void {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          this.map.setView([lat, lng], 10);
+        },
+        (error) => {
+          console.warn('Geolocation failed:', error);
+          this.map.setView([40.7128, -74.0060], 8);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 5000,
+          maximumAge: 600000
+        }
+      );
+    } else {
+      this.map.setView([40.7128, -74.0060], 8);
     }
   }
 
@@ -109,10 +136,7 @@ export class LiteraryMapComponent implements OnInit, AfterViewInit, OnDestroy {
     }
     
     (window as any).selectPlace = (placeId: string) => {
-      const place = this.places.find(p => p.db_key === placeId);
-      if (place) {
-        this.placeSelected.emit(place);
-      }
+      this.router.navigate(['/place', placeId]);
     };
   }
 
