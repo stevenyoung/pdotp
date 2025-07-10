@@ -1,0 +1,256 @@
+<div class="container">
+  <div class="place-form-header">
+    <h1>{{ isEditMode ? 'Edit Literary Place' : 'Add New Literary Place' }}</h1>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">
+      Back to Map
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <form [formGroup]="placeForm" (ngSubmit)="onSubmit()" class="place-form">
+    <!-- Location Information -->
+    <div class="form-section">
+      <h2>Location Information</h2>
+      
+      <div class="form-group">
+        <label for="location_name">Location Name *</label>
+        <input 
+          type="text" 
+          id="location_name" 
+          formControlName="location_name"
+          class="form-control"
+          placeholder="e.g., Baker Street, London Bridge"
+        />
+        <div *ngIf="getFieldError('location_name')" class="error-message">
+          {{ getFieldError('location_name') }}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="location_type">Location Type *</label>
+        <select id="location_type" formControlName="location_type" class="form-control">
+          <option *ngFor="let type of locationTypes" [value]="type">
+            {{ type | titlecase }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" formControlName="city" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="state">State/Province</label>
+          <input type="text" id="state" formControlName="state" class="form-control" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="region">Region</label>
+          <input type="text" id="region" formControlName="region" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <input type="text" id="country" formControlName="country" class="form-control" />
+          <div *ngIf="getFieldError('country')" class="error-message">
+            {{ getFieldError('country') }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coordinates -->
+    <div class="form-section" formGroupName="primary_coordinates">
+      <h2>Coordinates</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="lat">Latitude *</label>
+          <input 
+            type="number" 
+            id="lat" 
+            formControlName="lat"
+            class="form-control"
+            step="0.000001"
+            placeholder="e.g., 51.5074"
+          />
+          <div *ngIf="getFieldError('primary_coordinates.lat')" class="error-message">
+            {{ getFieldError('primary_coordinates.lat') }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lng">Longitude *</label>
+          <input 
+            type="number" 
+            id="lng" 
+            formControlName="lng"
+            class="form-control"
+            step="0.000001"
+            placeholder="e.g., -0.1278"
+          />
+          <div *ngIf="getFieldError('primary_coordinates.lng')" class="error-message">
+            {{ getFieldError('primary_coordinates.lng') }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Work Information -->
+    <div class="form-section" formGroupName="work_info">
+      <h2>Literary Work Information</h2>
+      
+      <div class="form-group">
+        <label for="title">Book Title *</label>
+        <input 
+          type="text" 
+          id="title" 
+          formControlName="title"
+          class="form-control"
+          placeholder="e.g., The Adventures of Sherlock Holmes"
+        />
+        <div *ngIf="getFieldError('work_info.title')" class="error-message">
+          {{ getFieldError('work_info.title') }}
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="author">Author *</label>
+          <input 
+            type="text" 
+            id="author" 
+            formControlName="author"
+            class="form-control"
+            placeholder="e.g., Arthur Conan Doyle"
+          />
+          <div *ngIf="getFieldError('work_info.author')" class="error-message">
+            {{ getFieldError('work_info.author') }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="year_published">Year Published *</label>
+          <input 
+            type="number" 
+            id="year_published" 
+            formControlName="year_published"
+            class="form-control"
+            placeholder="e.g., 1892"
+          />
+          <div *ngIf="getFieldError('work_info.year_published')" class="error-message">
+            {{ getFieldError('work_info.year_published') }}
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="gutenberg_url">Project Gutenberg URL *</label>
+        <input 
+          type="url" 
+          id="gutenberg_url" 
+          formControlName="gutenberg_url"
+          class="form-control"
+          placeholder="https://www.gutenberg.org/ebooks/..."
+        />
+        <div *ngIf="getFieldError('work_info.gutenberg_url')" class="error-message">
+          {{ getFieldError('work_info.gutenberg_url') }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Quotes -->
+    <div class="form-section">
+      <div class="quotes-header">
+        <h2>Literary Quotes</h2>
+        <button type="button" class="btn btn-primary" (click)="addQuote()">
+          Add Quote
+        </button>
+      </div>
+
+      <div formArrayName="quotes">
+        <div *ngFor="let quote of quotes.controls; let i = index" 
+             [formGroupName]="i" 
+             class="quote-form">
+          <div class="quote-header">
+            <h3>Quote {{ i + 1 }}</h3>
+            <button type="button" 
+                    class="btn btn-danger btn-sm" 
+                    (click)="removeQuote(i)">
+              Remove
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label [for]="'quote_text_' + i">Quote Text *</label>
+            <textarea 
+              [id]="'quote_text_' + i"
+              formControlName="text"
+              class="form-control"
+              rows="3"
+              placeholder="Enter the relevant quote from the book..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label [for]="'quote_page_' + i">Page Number *</label>
+              <input 
+                type="number" 
+                [id]="'quote_page_' + i"
+                formControlName="quote_page_number"
+                class="form-control"
+                min="1"
+              />
+            </div>
+            <div class="form-group">
+              <label [for]="'quote_lat_' + i">Inferred Latitude</label>
+              <input 
+                type="number" 
+                [id]="'quote_lat_' + i"
+                formControlName="inferred_latitude"
+                class="form-control"
+                step="0.000001"
+              />
+            </div>
+            <div class="form-group">
+              <label [for]="'quote_lng_' + i">Inferred Longitude</label>
+              <input 
+                type="number" 
+                [id]="'quote_lng_' + i"
+                formControlName="inferred_longitude"
+                class="form-control"
+                step="0.000001"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="quotes.length === 0" class="no-quotes">
+        <p>No quotes added yet. Click "Add Quote" to get started.</p>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="submit" 
+              class="btn btn-primary"
+              [disabled]="loading || !placeForm.valid">
+        {{ isEditMode ? 'Update Place' : 'Create Place' }}
+      </button>
+      <button type="button" 
+              class="btn btn-secondary" 
+              (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
