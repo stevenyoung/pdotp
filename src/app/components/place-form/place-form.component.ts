@@ -161,8 +161,35 @@ export class PlaceFormComponent implements OnInit {
   }
 
   private markAllFieldsAsTouched(): void {
-    Object.keys(this.placeForm.controls).forEach(key => {
-      this.placeForm.get(key)?.markAsTouched();
+    Object.values(this.placeForm.controls).forEach(control => {
+      if (control.invalid) {
+        control.markAsTouched();
+        control.updateValueAndValidity({ onlySelf: true });
+      }
+    });
+
+    // Handle nested form groups and form arrays
+    (this.placeForm.get('quotes') as FormArray).controls.forEach(quoteGroup => {
+      Object.values((quoteGroup as FormGroup).controls).forEach(control => {
+        if (control.invalid) {
+          control.markAsTouched();
+          control.updateValueAndValidity({ onlySelf: true });
+        }
+      });
+    });
+
+    Object.values((this.placeForm.get('primary_coordinates') as FormGroup).controls).forEach(control => {
+      if (control.invalid) {
+        control.markAsTouched();
+        control.updateValueAndValidity({ onlySelf: true });
+      }
+    });
+
+    Object.values((this.placeForm.get('work_info') as FormGroup).controls).forEach(control => {
+      if (control.invalid) {
+        control.markAsTouched();
+        control.updateValueAndValidity({ onlySelf: true });
+      }
     });
   }
 
