@@ -1,6 +1,6 @@
 .map-container {
   position: relative;
-  height: 100vh;
+  height: 100%;
   width: 100%;
 }
 
@@ -84,13 +84,13 @@
     margin: 0 0 8px 0;
     color: #333;
   }
-  
+
   p {
     margin: 4px 0;
     font-size: 14px;
     color: #666;
   }
-  
+
   .btn {
     background: #007bff;
     color: white;
@@ -101,7 +101,7 @@
     font-size: 12px;
     margin-top: 8px;
   }
-  
+
   .btn:hover {
     background: #0056b3;
   }
